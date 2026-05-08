@@ -5,8 +5,13 @@ import './style.css';
 const config = {
   type: Phaser.AUTO,
   width: 800,
-  height: 600,
+  height: 450,
   parent: 'app',
+
+  scale: {
+    mode: Phaser.Scale.ENVELOP,
+    autoCenter: Phaser.Scale.CENTER_BOTH
+  },
   pixelArt: true,
   roundPixels: true,
   antialias: false,
@@ -55,6 +60,7 @@ let runTime = 0;
 let isTimerRunning = false;
 let personalBestTime = null;
 let currentWarps = {};
+
 
 function formatTime(ms) {
   if (ms === null) return '--:--.--';
@@ -135,8 +141,8 @@ function showScreen(screenId) {
 }
 
 
-const SERVER_URL = window.location.hostname === 'localhost' 
-  ? 'http://localhost:3000' 
+const SERVER_URL = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
   : window.location.origin;
 
 function initSocket() {
@@ -506,9 +512,9 @@ document.getElementById('btn-sp-speedrun').addEventListener('click', () => {
 document.getElementById('btn-sp-speedrun-confirm').addEventListener('click', () => {
   const selectedLevel = speedrunLevelSelect.value;
   isSinglePlayer = true;
-  socket.emit('createLobby', { 
-    name: 'Speedrun', 
-    mode: 'Speedrun', 
+  socket.emit('createLobby', {
+    name: 'Speedrun',
+    mode: 'Speedrun',
     username: currentUser,
     map: selectedLevel
   });
@@ -1442,14 +1448,14 @@ function update(time, delta) {
       otherPlayer.setPosition(newX, newY);
 
       // Apply jump frame offsets
-        const isJumping = otherPlayer.anims.currentAnim && otherPlayer.anims.currentAnim.key.includes('jump');
+      const isJumping = otherPlayer.anims.currentAnim && otherPlayer.anims.currentAnim.key.includes('jump');
 
-        if (isJumping) {
-          const jumpHeight = (otherPlayer.state === 0) ? 14 : 28;
-          const jumpOffset = (otherPlayer.state === 0) ? 2 : 4;
-          otherPlayer.setSize(12, jumpHeight);
-          otherPlayer.setOffset(otherPlayer.flipX ? 2 : 6, jumpOffset);
-        } else {
+      if (isJumping) {
+        const jumpHeight = (otherPlayer.state === 0) ? 14 : 28;
+        const jumpOffset = (otherPlayer.state === 0) ? 2 : 4;
+        otherPlayer.setSize(12, jumpHeight);
+        otherPlayer.setOffset(otherPlayer.flipX ? 2 : 6, jumpOffset);
+      } else {
         if (otherPlayer.state === 0) {
           if (otherPlayer.body.height !== 16) otherPlayer.setSize(12, 16);
         } else {
